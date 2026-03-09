@@ -1,0 +1,25 @@
+import os
+import shutil
+from datetime import datetime
+
+# Rutas en el entorno del sistema analizado
+ORIGEN = "./S9/shopfx_source"
+DESTINO = "./S9/shopfx_remote_backup"
+LOG_DIR = "./S9/logs"
+
+def ejecutar_respaldo():
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    if not os.path.exists(DESTINO): os.makedirs(DESTINO)
+    
+    archivos = os.listdir(ORIGEN)
+    print(f"--- Iniciando Respaldo: {timestamp} ---")
+    
+    for archivo in archivos:
+        if archivo.endswith(".php"):
+            # Nomenclatura de seguridad: BACKUP + TIMESTAMP + NOMBRE
+            nuevo_nombre = f"BACKUP_{timestamp}_{archivo}"
+            shutil.copy2(os.path.join(ORIGEN, archivo), os.path.join(DESTINO, nuevo_nombre))
+            print(f"Copiado con éxito: {archivo}")
+
+if __name__ == "__main__":
+    ejecutar_respaldo()
